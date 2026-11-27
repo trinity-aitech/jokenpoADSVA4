@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jokenpô Monolítico</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <main class="container">
+        <header class="header">
+            <h1>Jokenpô Monolítico</h1>
+            <p>Arquitetura Monolítica • Java + PostgreSQL • GoF (Factory Method, Facade, Strategy)</p>
+        </header>
+
+        <section class="card">
+            <div class="input-group">
+                <label for="apelido">Apelido do Jogador</label>
+                <input type="text" id="apelido" placeholder="Ex.: Arthur" maxlength="50" required>
+            </div>
+
+            <div class="choices">
+                <button type="button" class="choice-btn" data-escolha="PEDRA">
+                    <span class="emoji">✊</span>
+                    <span>Pedra</span>
+                </button>
+                <button type="button" class="choice-btn" data-escolha="PAPEL">
+                    <span class="emoji">✋</span>
+                    <span>Papel</span>
+                </button>
+                <button type="button" class="choice-btn" data-escolha="TESOURA">
+                    <span class="emoji">✌️</span>
+                    <span>Tesoura</span>
+                </button>
+            </div>
+
+            <div id="mensagem-erro" class="alert error hidden"></div>
+
+            <div id="painel-resultado" class="result-panel hidden">
+                <h2 id="titulo-resultado">Resultado</h2>
+                <div class="versus">
+                    <div>
+                        <small>Você</small>
+                        <strong id="res-jogador">-</strong>
+                    </div>
+                    <span class="vs-badge">VS</span>
+                    <div>
+                        <small>Computador</small>
+                        <strong id="res-computador">-</strong>
+                    </div>
+                </div>
+                <div class="stats">
+                    <span>Pontos da rodada: <strong id="res-pontos-rodada">0</strong></span>
+                    <span>Pontuação total: <strong id="res-pontos-total">0</strong></span>
+                </div>
+            </div>
+        </section>
+
+        <section class="card">
+            <div class="history-header">
+                <h2>Histórico Recente de Rodadas</h2>
+                <button type="button" id="btn-atualizar" class="secondary-btn">Atualizar</button>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Jogador</th>
+                        <th>Jogada</th>
+                        <th>Computador</th>
+                        <th>Resultado</th>
+                        <th>Pontos</th>
+                    </tr>
+                </thead>
+                <tbody id="tabela-historico">
+                    <tr><td colspan="5" class="empty">Nenhuma rodada registrada ainda.</td></tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <script src="/app.js"></script>
+</body>
+</html>

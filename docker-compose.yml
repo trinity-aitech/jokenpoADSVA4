@@ -1,0 +1,41 @@
+version: '3.8'
+
+services:
+  # Banco de Dados PostgreSQL
+  postgres-db:
+    image: postgres:16-alpine
+    container_name: jokenpo-postgres
+    restart: always
+    environment:
+      POSTGRES_DB: jokenpo
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/init.sql:ro
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d jokenpo"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  # Aplicação Jokenpô Monolítica
+  app:
+    build: .
+    container_name: jokenpo-app
+    restart: always
+    depends_on:
+      postgres-db:
+        condition: service_healthy
+    environment:
+      DB_URL: jdbc:postgresql://postgres-db:5432/jokenpo
+      DB_USER: postgres
+      DB_PASSWORD: postgres
+      PORT: 8080
+    ports:
+      - "8080:8080"
+
+volumes:
+  pgdata:

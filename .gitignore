@@ -1,0 +1,30 @@
+# Diretórios de compilação
+target/
+*.class
+
+# Logs
+*.log
+
+# Arquivos de IDEs
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.settings/
+.project
+.classpath
+.nb-gradle/
+nbproject/private/
+
+# Arquivos de ambiente e segredos locais
+.env
+.env.local
+
+# Arquivos de sistema operacional
+Thumbs.db
+.DS_Store
+desktop.ini
+
+# Maven Wrapper binaries baixados localmente
+.mvn/wrapper/maven-wrapper.jar
